@@ -1,0 +1,38 @@
+{
+  "version": "0.15.0",
+  "target": "Ubuntu 22.04 + ROS 2 Humble",
+  "verified_in_development": {
+    "python_unit_tests": {
+      "python_versions": [
+        "3.10",
+        "3.12"
+      ],
+      "passed": 30,
+      "failed": 0,
+      "camera": "test substitute for controller API tests"
+    },
+    "shell_script_syntax": "passed",
+    "python_source_syntax": "passed",
+    "ros_python_wheel": "built; HMI HTML, launch file and entry points present",
+    "hmi_browser": "eight states verified in Chromium with test messages and local HTTP",
+    "carla_client": "Python 3.10 API 0.9.15 imported; light flags and vectors verified; HTTP authorization reading checked",
+    "ros_humble": {
+      "environment": "ROS 2 Humble via RoboStack on Linux with local shared-memory DDS",
+      "colcon_build": "ads_interfaces and ads_ros compiled with symlink-install",
+      "demo": "ROS service, topics and HMI verified for idle, checking, authorization, expiration, denial, no face, camera failure and stop",
+      "http_bridge": "controller API to ROS service and topics to HMI verified with a camera substitute and a controlled authorization result"
+    }
+  },
+  "previous_version_on_student_laptop": {
+    "environment": "ROS 2 Humble in Ubuntu/WSL",
+    "synthetic_ros_demo": "seven checks true and one accepted event in supplied screenshot",
+    "rebuild_after_recovery": "reported successful by the student"
+  },
+  "pending": [
+    "run this version under ROS 2 Humble on the student laptop",
+    "receive real L515 decisions through ROS 2 and HMI",
+    "run the graphical demo with a CARLA server",
+    "repeat the interface test on the laboratory HMI and state machine"
+  ],
+  "vehicle_actuation": false
+}

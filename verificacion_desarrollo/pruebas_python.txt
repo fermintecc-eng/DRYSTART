@@ -1,0 +1,35 @@
+test_image_api_opt_in (test_api.ApiTests) ... ok
+test_public_host_rejected (test_api.ApiTests) ... ok
+test_token_required (test_api.ApiTests) ... ok
+test_actual_session_publishes_then_revokes (test_external_session.ExternalSessionTests) ... ok
+test_cancel_in_flight_cannot_authorize (test_external_session.ExternalSessionTests) ... ok
+test_external_stop_respects_panel_owner (test_external_session.ExternalSessionTests) ... ok
+test_token_and_boolean_required (test_external_session.ExternalSessionTests) ... ok
+test_authorize_only_during_original_window (test_hmi_state.HmiStatusTests) ... ok
+test_camera_and_transport_fail_independently (test_hmi_state.HmiStatusTests) ... ok
+test_display_does_not_grant_rgb_or_periodic_result (test_hmi_state.HmiStatusTests) ... ok
+test_simulated_mode_is_explicit (test_hmi_state.HmiStatusTests) ... ok
+test_statuses_are_distinct (test_hmi_state.HmiStatusTests) ... ok
+test_accept_and_consume_once (test_integration.IntegrationTests) ... ok
+test_camera_and_rgb_fail_closed (test_integration.IntegrationTests) ... ok
+test_consumption_survives_receiver_restart (test_integration.IntegrationTests) ... ok
+test_expiry_not_renewed_by_polling (test_integration.IntegrationTests) ... ok
+test_motion_and_restart_do_not_reuse_event (test_integration.IntegrationTests) ... ok
+test_revoke_and_periodic_are_ineligible (test_integration.IntegrationTests) ... ok
+test_source_stale_future_malformed (test_integration.IntegrationTests) ... ok
+test_no_unknown_is_unknown_far (test_metrics.MetricsTests) ... ok
+test_unknown_denominator_and_camera_failure_are_separate (test_metrics.MetricsTests) ... ok
+test_unknown_labels_rejected (test_metrics.MetricsTests) ... ok
+test_blocks_nonfinite_scores (test_roc_input.RocInputTests) ... ok
+test_blocks_session_leakage (test_roc_input.RocInputTests) ... ok
+test_requires_both_classes (test_roc_input.RocInputTests) ... ok
+test_clock_and_instance_mismatch (test_ros_protocol.InstalledRosProtocolTests) ... ok
+test_expired_and_denied (test_ros_protocol.InstalledRosProtocolTests) ... ok
+test_persisted_consumption_survives_restart (test_ros_protocol.InstalledRosProtocolTests) ... ok
+test_unavailable_source_and_rgb (test_ros_protocol.InstalledRosProtocolTests) ... ok
+test_valid_then_replay (test_ros_protocol.InstalledRosProtocolTests) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.342s
+
+OK

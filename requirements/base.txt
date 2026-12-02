@@ -1,0 +1,11 @@
+# Candidate environment, validated in the supplied check report.
+# These are NOT the unknown installed versions on the student's laptop.
+numpy==1.26.4
+opencv-python==4.10.0.84
+Flask==3.1.3
+Werkzeug==3.1.9
+blinker==1.9.0
+click==8.1.8
+itsdangerous==2.2.0
+Jinja2==3.1.6
+MarkupSafe==3.0.3

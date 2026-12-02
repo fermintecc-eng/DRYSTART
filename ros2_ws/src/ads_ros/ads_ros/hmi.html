@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Automated Dry Start</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 20px; color: #f4f6f4; background: #0b1110;
+      font-family: system-ui, sans-serif;
+    }
+    main {
+      width: min(100%, 620px); padding: clamp(26px, 7vw, 52px);
+      background: #121b19; border: 1px solid #32413c; border-radius: 22px;
+      --signal: #ffce73;
+    }
+    main[data-state="AUTHORIZED"] { --signal: #59e89e; }
+    main[data-state="DENIED"] { --signal: #ff8784; }
+    main[data-state="IDLE"] { --signal: #a6b7b0; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+    header, p { color: #adbbb5; font-size: .92rem; margin: 0; }
+    #mode { color: #ffce73; }
+    h1 {
+      display: flex; align-items: center; gap: .45em;
+      margin: 28px 0 12px; font-size: clamp(1.55rem, 5vw, 2.65rem);
+      line-height: 1.1; color: var(--signal);
+    }
+    h1::before {
+      content: ""; flex: 0 0 .34em; height: .34em; border-radius: 50%;
+      background: var(--signal); box-shadow: 0 0 16px color-mix(in srgb, var(--signal), transparent 45%);
+    }
+  </style>
+</head>
+<body>
+  <main data-state="UNAVAILABLE">
+    <header><span>Automated Dry Start</span><span id="mode"></span></header>
+    <div role="status" aria-live="polite">
+      <h1 id="status">ADS unavailable</h1>
+      <p id="detail">Readiness permit inactive</p>
+    </div>
+  </main>
+  <script>
+    const panel = document.querySelector('main');
+    const label = document.querySelector('#status');
+    const detail = document.querySelector('#detail');
+    const mode = document.querySelector('#mode');
+    function setText(element, text) {
+      if (element.textContent !== text) element.textContent = text;
+    }
+    async function refresh() {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 450);
+      try {
+        const response = await fetch('/estado', {cache: 'no-store', signal: controller.signal});
+        if (!response.ok) throw new Error('ADS sin conexión');
+        const value = await response.json();
+        panel.dataset.state = value.status;
+        setText(label, value.status.replaceAll('_', ' '));
+        setText(detail, value.auth_ok ? 'Readiness permit active' : 'Readiness permit inactive');
+        setText(mode, [value.simulated ? 'Simulated source' : 'Controller bridge', value.attempt_id].filter(Boolean).join(' · '));
+      } catch {
+        panel.dataset.state = 'UNAVAILABLE';
+        setText(label, 'ADS unavailable');
+        setText(detail, 'Readiness permit inactive');
+      } finally {
+        clearTimeout(timeout);
+        setTimeout(refresh, 150);
+      }
+    }
+    refresh();
+  </script>
+</body>
+</html>

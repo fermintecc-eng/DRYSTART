@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ADS local authentication snapshot v1",
+  "type": "object",
+  "required": ["schema_version", "instance_id", "observed_at_unix", "camera_ready", "closing", "decision"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "instance_id": {"type": "string", "minLength": 1},
+    "observed_at_unix": {"type": "number"},
+    "camera_ready": {"type": "boolean"},
+    "closing": {"type": "boolean"},
+    "decision": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "required": ["instance_id", "attempt_id", "issued_at_unix", "expires_at_unix", "algorithm_authorized", "demo_rgb", "eligible_for_start", "source", "subject_id", "reason"],
+          "properties": {
+            "instance_id": {"type": "string"},
+            "attempt_id": {"type": "string", "minLength": 1},
+            "issued_at_unix": {"type": "number"},
+            "expires_at_unix": {"type": "number"},
+            "algorithm_authorized": {"type": "boolean"},
+            "demo_rgb": {"type": "boolean"},
+            "eligible_for_start": {"type": "boolean"},
+            "source": {"type": "string"},
+            "subject_id": {"type": "string"},
+            "reason": {"type": "string"},
+            "similarity": {"type": ["number", "null"]},
+            "mode": {"type": "string"}
+          }
+        }
+      ]
+    }
+  }
+}

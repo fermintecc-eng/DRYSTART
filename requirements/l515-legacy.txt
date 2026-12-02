@@ -1,0 +1,4 @@
+# CPython 3.9 x64, both Windows and Linux x86_64 wheels exist.
+# Validate kernel, USB, permissions and capture on the actual Linux machine.
+-r base.txt
+pyrealsense2==2.50.0.3812

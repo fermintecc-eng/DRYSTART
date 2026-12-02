@@ -1,0 +1,23 @@
+ROS 2 Humble · compilacion con colcon --symlink-install
+ads_interfaces: OK
+ads_ros: OK
+
+Caso A · servicio, publicador simulado, topicos y HMI
+IDLE | auth_ok=False | simulated=True
+CHECKING | auth_ok=False | simulated=True
+AUTHORIZED | auth_ok=True | simulated=True
+EXPIRED | auth_ok=False | simulated=True
+CHECKING | auth_ok=False | simulated=True
+DENIED | auth_ok=False | simulated=True
+CHECKING | auth_ok=False | simulated=True
+NO_FACE | auth_ok=False | simulated=True
+CHECKING | auth_ok=False | simulated=True
+ERROR | auth_ok=False | simulated=True
+IDLE | auth_ok=False | simulated=True
+
+Caso B · servicio, API del controlador con camara sustituida, puente y HMI
+IDLE | auth_ok=False | simulated=False
+CHECKING | auth_ok=False | simulated=False
+AUTHORIZED | auth_ok=True | simulated=False
+EXPIRED | auth_ok=False | simulated=False
+IDLE | auth_ok=False | simulated=False

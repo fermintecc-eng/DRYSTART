@@ -1,0 +1,3 @@
+Python source compilation: passed
+Shell syntax: passed for instalacion/*.sh
+ads_ros wheel: built; HMI HTML, integration launch file and executable entry points verified

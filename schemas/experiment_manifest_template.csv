@@ -1,0 +1,1 @@
+attempt_id,session_id,user_id,expected_identity,type,experiment_id,split,camera,mode,lux_measured,distance_m,yaw_deg,pitch_deg,accessory,code_sha256,environment_audit,model_manifest,evidence_path
