@@ -4,3 +4,4 @@
 *.xml text eol=lf
 *.msg text eol=lf
 *.onnx filter=lfs diff=lfs merge=lfs -text
+*.sh text eol=lf

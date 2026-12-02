@@ -5,7 +5,7 @@ import time
 import urllib.request
 
 
-STATUS_URL = 'http://127.0.0.1:8080/estado'
+STATUS_URL = 'http://127.0.0.1:8181/estado'
 
 
 def read_ads():

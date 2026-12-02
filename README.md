@@ -5,7 +5,7 @@ Empieza por **[CIERRE_ADS.md](CIERRE_ADS.md)**. Incluye la demo interactiva de R
 ## Qué cambió en 0.15
 
 - Servicio `/ads/session/set_active` para solicitar una verificación o terminar una sesión externa por terminal o botón.
-- Indicador web de solo lectura en `http://127.0.0.1:8080/` y salidas `/ads/auth_ok` y `/ads/status`.
+- Indicador web de solo lectura en `http://127.0.0.1:8181/` y salidas `/ads/auth_ok` y `/ads/status`.
 - Demo manual que reproduce autorización, rechazo, ausencia de rostro y falla. El cliente CARLA usa la misma salida del HMI.
 
 Consulta [GUIA_MVP_Y_PORTABILIDAD.md](GUIA_MVP_Y_PORTABILIDAD.md) para repetir las pruebas históricas y [instalacion/LEEME_PRIMERO.md](instalacion/LEEME_PRIMERO.md) si necesitas instalar Humble desde cero.
@@ -48,7 +48,7 @@ En el MVP 2, comprueba `simulated: true` y las siete comprobaciones de `evidenci
 
 ## Datos personales y modelos
 
-No se incluyen plantillas faciales ni pesos ONNX en este ZIP. Los modelos se descargan y se verifican con `models/models_manifest.json`. El banco se guarda en `data/private/`. `windows/Importar-Registros.ps1` puede copiar las carpetas del programa anterior sin sobrescribirlas ni mezclar CSV de pruebas.
+No se incluyen plantillas faciales. Los pesos ONNX vienen en `models/` mediante Git LFS (`git lfs pull`) y se verifican con `models/models_manifest.json`. El banco se guarda en `data/private/`. `windows/Importar-Registros.ps1` puede copiar las carpetas del programa anterior sin sobrescribirlas ni mezclar CSV de pruebas.
 
 Usa el intérprete de Python donde ya funciona tu L515. No cambies su SDK para esta primera conexión. Para una prueba independiente con webcam, `requirements.txt` contiene el entorno candidato, sin SDK de profundidad.
 

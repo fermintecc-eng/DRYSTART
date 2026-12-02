@@ -2,7 +2,7 @@
 set -eo pipefail
 task_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 if [[ $# -ne 1 || ! -r $1 ]]; then
-  echo 'Uso: bash instalacion/03_conectar_programa.sh /mnt/c/ruta/ADS_ROS_Inicio/runtime/bridge_token.txt' >&2
+  echo 'Uso: bash instalacion/03_conectar_programa.sh /mnt/c/DRYSTART/runtime/bridge_token.txt' >&2
   echo 'Primero inicia drive_start.py en Windows y configura WSL con red mirrored.' >&2; exit 2
 fi
 source "$task_root/instalacion/entorno_ros.sh"

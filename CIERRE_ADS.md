@@ -4,32 +4,32 @@ ADS verifica el rostro con la cámara del habitáculo y emite un permiso de inic
 
 ## 1. Demostración rápida en Ubuntu 22.04 / ROS 2 Humble
 
-Descomprime el ZIP en Windows de modo que exista `C:\ADS_Cierre\ADS_ROS_Inicio\drive_start.py`. Si usas WSL, abre Ubuntu y copia esa carpeta al sistema Linux antes de compilar. Usa una carpeta nueva si el destino ya existe.
+Clona el repositorio. Los modelos ONNX vienen en Git LFS, así que instala `git-lfs` antes de clonar. Si usas WSL, clónalo dentro de Linux para compilar; la cámara usa además una copia en Windows (apartado 3).
 
 ```bash
-mkdir -p ~/ads
-cp -a /mnt/c/ADS_Cierre/ADS_ROS_Inicio ~/ads/ADS_Cierre
-cd ~/ads/ADS_Cierre
+sudo apt install -y git git-lfs && git lfs install
+git clone https://github.com/fermintecc-eng/DRYSTART.git ~/ads/DRYSTART
+cd ~/ads/DRYSTART
 bash instalacion/01_compilar.sh
 ```
 
-Si trabajas en Ubuntu nativo, descomprime allí y abre la carpeta que contiene `drive_start.py`. Si Humble aún no está instalado, abre [la guía de instalación](instalacion/LEEME_PRIMERO.md). Si aparece un error de dependencia de `std_srvs`, en Ubuntu ejecuta `sudo apt install ros-humble-std-srvs` y vuelve a compilar.
+En Ubuntu nativo son los mismos pasos. Si Humble aún no está instalado, abre [la guía de instalación](instalacion/LEEME_PRIMERO.md). Si aparece un error de dependencia de `std_srvs`, en Ubuntu ejecuta `sudo apt install ros-humble-std-srvs` y vuelve a compilar.
 
 **Terminal de Ubuntu 1.** Cierra cualquier demo o puente ADS anterior. Inicia la demo manual y deja la terminal abierta. Debe haber un solo publicador de `/ads/auth_decision` por prueba.
 
 ```bash
-cd ~/ads/ADS_Cierre
+cd ~/ads/DRYSTART
 source /opt/ros/humble/setup.bash
 source ros2_ws/install/local_setup.bash
 ros2 launch ads_ros integracion.launch.py demo:=true
 ```
 
-En un navegador de tu laptop, abre **[http://127.0.0.1:8080](http://127.0.0.1:8080/)**. La pantalla muestra **Simulación**. Si Windows no llega a ese puerto de WSL, prueba el navegador en Ubuntu o comprueba la conexión local de WSL con la guía del apartado 3.
+En un navegador de tu laptop, abre **[http://127.0.0.1:8181](http://127.0.0.1:8181/)**. La pantalla muestra **Simulación**. Si Windows no llega a ese puerto de WSL, prueba el navegador en Ubuntu o comprueba la conexión local de WSL con la guía del apartado 3.
 
 **Terminal de Ubuntu 2.** Carga el mismo entorno y solicita el primer intento. La respuesta `success=True` del servicio indica que se aceptó la solicitud. El resultado facial se recibe después por los tópicos.
 
 ```bash
-cd ~/ads/ADS_Cierre
+cd ~/ads/DRYSTART
 source /opt/ros/humble/setup.bash
 source ros2_ws/install/local_setup.bash
 ros2 service call /ads/session/set_active std_srvs/srv/SetBool '{data: true}'
@@ -73,7 +73,7 @@ En la máquina externa, una solicitud aceptada abre el estado de verificación. 
 
 ## 3. Prueba real con la L515
 
-Detén la demo sintética con **Ctrl+C** en la terminal 1. En Windows, abre la carpeta `C:\ADS_Cierre\ADS_ROS_Inicio` en VS Code y ejecuta `python .\drive_start.py` con el intérprete donde ya funciona la L515. Para reutilizar el registro, sigue el apartado de importación de [la guía existente](instalacion/LEEME_PRIMERO.md). En `http://127.0.0.1:8000/`, selecciona la L515 y confirma que la cámara y el análisis estén listos. Registra un usuario si el banco activo está vacío.
+Detén la demo sintética con **Ctrl+C** en la terminal 1. En Windows, clona el repositorio con `git clone https://github.com/fermintecc-eng/DRYSTART.git C:\DRYSTART` (Git para Windows incluye LFS), abre `C:\DRYSTART` en VS Code y ejecuta `python .\drive_start.py` con el intérprete donde ya funciona la L515. Para reutilizar el registro, sigue el apartado de importación de [la guía existente](instalacion/LEEME_PRIMERO.md). En `http://127.0.0.1:8000/`, selecciona la L515 y confirma que la cámara y el análisis estén listos. Registra un usuario si el banco activo está vacío.
 
 Desde Ubuntu comprueba que puedes abrir el controlador de Windows. Debe responder `200`.
 
@@ -86,7 +86,7 @@ Si Windows 11 y WSL están separados por la red NAT, consulta el apartado de red
 Si el `curl` de Ubuntu devuelve `000` y el panel abre en Windows, comprueba desde Ubuntu que `curl.exe --noproxy '*' --fail --max-time 3 -o NUL -w '%{http_code}\n' http://127.0.0.1:8000/` devuelve `200`. Con el entorno de ROS cargado y los nodos ADS anteriores detenidos, inicia el puente y el HMI mediante interoperabilidad:
 
 ```bash
-python3 /mnt/c/ADS_Cierre/ADS_ROS_Inicio/scripts/ads_wsl_interop.py --ros-args -p token_file:=/mnt/c/ADS_Cierre/ADS_ROS_Inicio/runtime/bridge_token.txt
+python3 /mnt/c/DRYSTART/scripts/ads_wsl_interop.py --ros-args -p token_file:=/mnt/c/DRYSTART/runtime/bridge_token.txt
 ```
 
 Usa el puerto del HMI que se imprime al arrancar. Con esta variante, continúa directamente con la llamada al servicio desde otra terminal Ubuntu.
@@ -95,7 +95,7 @@ Usa el puerto del HMI que se imprime al arrancar. Con esta variante, continúa d
 
 ```bash
 ros2 launch ads_ros integracion.launch.py demo:=false \
-  token_file:=/mnt/c/ADS_Cierre/ADS_ROS_Inicio/runtime/bridge_token.txt
+  token_file:=/mnt/c/DRYSTART/runtime/bridge_token.txt
 ```
 
 Llama al mismo servicio de la sección 1 con la persona registrada frente a la cámara. Después termina la sesión externa con `{data: false}` y repite con una persona externa. En un intento sin rostro, espera hasta ocho segundos por el resultado del controlador. Registra `simulated: false`, un `attempt_id` y el motivo en la terminal. Para comprobar pérdida de fuente, cierra el controlador y confirma `UNAVAILABLE` y `auth_ok=false`. Si reinicias el controlador, reinicia el puente para que lea el token actualizado.
@@ -119,7 +119,7 @@ Cuando trabajes desde el panel original, termina allí la sesión que abrió el 
 3. Desde PowerShell, con [Python 3.10 x64](https://www.python.org/downloads/release/python-31011/) disponible y el HMI ya abierto, ejecuta lo siguiente. La API para Windows y Linux incluye un wheel CPython 3.10. Para otro servidor, ajusta la versión de la API y el intérprete según su documentación. [Distribuciones de la API 0.9.15](https://pypi.org/project/carla/0.9.15/#files)
 
    ```powershell
-   Set-Location C:\ADS_Cierre\ADS_ROS_Inicio
+   Set-Location C:\DRYSTART
    py -3.10 -m venv .venv-carla
    .\.venv-carla\Scripts\python.exe -m pip install carla==0.9.15
    .\.venv-carla\Scripts\python.exe carla_demo.py

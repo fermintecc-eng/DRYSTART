@@ -5,13 +5,13 @@
 
 ## 1. Preparar la copia nueva
 
-1. Descarga **ADS_ROS_Inicio.zip**. Descomprímelo en Windows y deja la carpeta como `C:\ADS_MVP`. Al abrirla deben verse `drive_start.py`, `instalacion` y `ros2_ws`.
-2. Usa tu Ubuntu 22.04 de WSL. En una terminal nueva, copia el ZIP ya extraído a una carpeta de trabajo Linux. Haz la copia una vez. Si ya tienes `~/ads/ADS_ROS_MVP`, añade otro nombre al destino para evitar mezclar archivos.
+1. En Windows, clona el repositorio con `git clone https://github.com/fermintecc-eng/DRYSTART.git C:\DRYSTART` (Git para Windows incluye LFS, donde vienen los modelos). Al abrir la carpeta deben verse `drive_start.py`, `instalacion` y `ros2_ws`.
+2. Usa tu Ubuntu 22.04 de WSL. En una terminal nueva, clona también en una carpeta de trabajo Linux. Si ya existe `~/ads/DRYSTART`, entra en ella y actualízala con `git pull`.
 
 ```bash
-mkdir -p ~/ads
-cp -a /mnt/c/ADS_MVP ~/ads/ADS_ROS_MVP
-cd ~/ads/ADS_ROS_MVP
+sudo apt install -y git git-lfs && git lfs install
+git clone https://github.com/fermintecc-eng/DRYSTART.git ~/ads/DRYSTART
+cd ~/ads/DRYSTART
 ```
 
 La aplicación y la cámara se ejecutan en Windows. La compilación, el puente y el receptor se ejecutan en Ubuntu. En tu laptop, Humble ya está instalado. Para empezar en otra máquina con Windows, abre [la guía de instalación desde cero](instalacion/LEEME_PRIMERO.md).
@@ -19,10 +19,10 @@ La aplicación y la cámara se ejecutan en Windows. La compilación, el puente y
 ## 2. MVP 1 · Autorización local con la RealSense L515
 
 1. Conecta la L515 por USB 3. Cierra RealSense Viewer y cualquier otra instancia de ADS que esté usando la cámara o el puerto 8000.
-2. Abre `C:\ADS_MVP` en VS Code y selecciona el intérprete de Python con el que ya funciona tu L515. En la terminal integrada de Windows, comprueba las dependencias y arranca.
+2. Abre `C:\DRYSTART` en VS Code y selecciona el intérprete de Python con el que ya funciona tu L515. En la terminal integrada de Windows, comprueba las dependencias y arranca.
 
 ```powershell
-Set-Location C:\ADS_MVP
+Set-Location C:\DRYSTART
 python -c "import sys, cv2, pyrealsense2; print(sys.executable)"
 python .\drive_start.py
 ```
@@ -38,7 +38,7 @@ python .\drive_start.py
 En **Ubuntu**, desde la copia Linux, ejecuta:
 
 ```bash
-cd ~/ads/ADS_ROS_MVP
+cd ~/ads/DRYSTART
 bash instalacion/01_compilar.sh
 bash instalacion/05_verificar_demo.sh
 ```
@@ -60,7 +60,7 @@ curl -sS -o /dev/null -w '%{http_code}\n' --max-time 3 http://127.0.0.1:8000/
 Un **200** indica que puedes continuar. Si da error de conexión, primero confirma que la página abre en Windows. En **Windows 11 22H2 o posterior**, puedes habilitar el modo de red reflejado de WSL con los siguientes comandos en PowerShell. Guarda tu trabajo abierto en WSL antes de apagarlo. [Documentación de Microsoft sobre la red de WSL](https://learn.microsoft.com/windows/wsl/networking)
 
 ```powershell
-Set-Location C:\ADS_MVP
+Set-Location C:\DRYSTART
 wsl --update
 powershell -NoProfile -ExecutionPolicy Bypass -File .\windows\Configurar-Red-WSL.ps1
 wsl --shutdown
@@ -73,8 +73,8 @@ Reabre Ubuntu y repite la prueba de conexión. En Windows 10 o si el equipo tien
 Mantén ADS abierto en Windows y la L515 seleccionada. En **Ubuntu, terminal 1**, arranca el puente y el receptor de banco.
 
 ```bash
-cd ~/ads/ADS_ROS_MVP
-bash instalacion/03_conectar_programa.sh /mnt/c/ADS_MVP/runtime/bridge_token.txt
+cd ~/ads/DRYSTART
+bash instalacion/03_conectar_programa.sh /mnt/c/DRYSTART/runtime/bridge_token.txt
 ```
 
 El argumento es la **ruta** al archivo de acceso que crea el programa al iniciar. Si cambiaste la carpeta en Windows, ajusta esa ruta. Si reinicias ADS en Windows, reinicia también el puente para que lea el archivo nuevo.
@@ -84,7 +84,7 @@ El argumento es la **ruta** al archivo de acceso que crea el programa al iniciar
 En **Ubuntu, terminal 2**, carga el entorno y observa las decisiones.
 
 ```bash
-cd ~/ads/ADS_ROS_MVP
+cd ~/ads/DRYSTART
 source /opt/ros/humble/setup.bash
 source ros2_ws/install/local_setup.bash
 ros2 topic echo /ads/auth_decision
@@ -129,7 +129,7 @@ El nodo del laboratorio se suscribe a **`/ads/auth_decision`** y compila la mism
 Las combinaciones oficiales de Ubuntu y arquitectura aparecen en [REP-2000](https://reps.openrobotics.org/rep-2000/).
 
 1. Confirma con el laboratorio **sistema operativo, arquitectura, distribución de ROS 2, middleware, dominio ROS y nodo receptor**. En Linux puedes obtener arquitectura con `uname -m`. Elige la distribución del laboratorio.
-2. Copia la carpeta fuente a un workspace nuevo por equipo o distribución. El ZIP contiene una copia limpia. Para una entrega de código, comparte `ros2_ws/src`, esta guía y la versión del paquete. Los modelos y SDK de la L515 pertenecen al equipo de percepción. Los registros y el token local permanecen privados.
+2. Copia la carpeta fuente a un workspace nuevo por equipo o distribución. Un `git clone` entrega una copia limpia. Para una entrega de código, comparte `ros2_ws/src`, esta guía y la versión del paquete. Los modelos van en el repositorio (Git LFS); el SDK de la L515 pertenece al equipo de percepción. Los registros y el token local permanecen privados.
 3. Abre una terminal con el Python del sistema. Si el destino tiene ROS instalado en una ruta distinta a Humble, configura `ADS_ROS_SETUP` con su `setup.bash`. Ejemplo para una instalación existente de Jazzy:
 
 ```bash

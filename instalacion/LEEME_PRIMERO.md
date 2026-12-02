@@ -28,27 +28,27 @@ wsl --set-version Ubuntu-22.04 2
 
 Esto conserva Windows. No requiere particionar el disco. Si aparece un error, conserva su texto. Si menciona virtualización o 0x80370102, primero hay que revisar virtualización/WSL en ese equipo; no repetir instalaciones a ciegas.
 
-## 2. Copiar el paquete a Linux
+## 2. Clonar el repositorio en Linux
 
-Descomprime el ZIP de modo que exista **C:\ADS_ROS_Inicio** y dentro estén `drive_start.py`, `instalacion`, `windows` y `ros2_ws`.
+En Windows, clona el repositorio para la cámara con `git clone https://github.com/fermintecc-eng/DRYSTART.git C:\DRYSTART` (Git para Windows incluye LFS). Dentro deben estar `drive_start.py`, `instalacion`, `windows` y `ros2_ws`.
 
 Abre **Ubuntu 22.04**. Los siguientes comandos son de Linux, no de PowerShell:
 
 ```bash
-mkdir -p ~/ads
-cp -r /mnt/c/ADS_ROS_Inicio ~/ads/ADS_ROS_Inicio
-cd ~/ads/ADS_ROS_Inicio
+sudo apt update && sudo apt install -y git git-lfs && git lfs install
+git clone https://github.com/fermintecc-eng/DRYSTART.git ~/ads/DRYSTART
+cd ~/ads/DRYSTART
 bash instalacion/00_instalar_ros_humble.sh
 ```
 
-La copia se hace solo la primera vez. Si ya existe `~/ads/ADS_ROS_Inicio`, entra en ella y no repitas `cp`. El instalador pedirá tu contraseña Linux con `sudo`. Es normal. Instala ROS desde el repositorio oficial y guarda un log en `evidencia/01_instalacion_ros.txt`.
+Se clona solo la primera vez. Si ya existe `~/ads/DRYSTART`, entra en ella y usa `git pull`. El instalador pedirá tu contraseña Linux con `sudo`. Es normal. Instala ROS desde el repositorio oficial y guarda un log en `evidencia/01_instalacion_ros.txt`.
 
 ## 3. Compilar el código ROS preparado
 
 En la misma terminal Ubuntu:
 
 ```bash
-cd ~/ads/ADS_ROS_Inicio
+cd ~/ads/DRYSTART
 bash instalacion/01_compilar.sh
 ```
 
@@ -61,14 +61,14 @@ Si vienes de una compilación anterior y aparece `failed to create symbolic link
 Terminal Ubuntu 1:
 
 ```bash
-cd ~/ads/ADS_ROS_Inicio
+cd ~/ads/DRYSTART
 bash instalacion/02_demo_sin_camara.sh
 ```
 
 Terminal Ubuntu 2:
 
 ```bash
-cd ~/ads/ADS_ROS_Inicio
+cd ~/ads/DRYSTART
 source /opt/ros/humble/setup.bash
 source ros2_ws/install/setup.bash
 ros2 topic echo /ads/auth_decision
@@ -94,7 +94,7 @@ Actualiza WSL en PowerShell:
 wsl --update
 ```
 
-Desde **C:\ADS_ROS_Inicio**, ejecuta:
+Desde **C:\DRYSTART**, ejecuta:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\windows\Configurar-Red-WSL.ps1
@@ -113,7 +113,7 @@ Vuelve a abrir Ubuntu. Si tienes Windows 10 o una compilación anterior, puedes 
 Mantén tu `drive_start12.py` y su entorno original. No cambies el SDK de una cámara que ya funciona. Usa el mismo intérprete que seleccionas en VS Code. Si tienes registros anteriores:
 
 ```powershell
-cd C:\ADS_ROS_Inicio
+cd C:\DRYSTART
 powershell -NoProfile -ExecutionPolicy Bypass -File .\windows\Importar-Registros.ps1 -CarpetaAnterior "C:\RUTA\DE\TU\PROGRAMA"
 ```
 
@@ -134,14 +134,14 @@ El programa crea `runtime\bridge_token.txt`. **No copies el contenido del token 
 Primero detén la demo con Ctrl+C. Luego:
 
 ```bash
-cd ~/ads/ADS_ROS_Inicio
-bash instalacion/03_conectar_programa.sh /mnt/c/ADS_ROS_Inicio/runtime/bridge_token.txt
+cd ~/ads/DRYSTART
+bash instalacion/03_conectar_programa.sh /mnt/c/DRYSTART/runtime/bridge_token.txt
 ```
 
 Realiza el ingreso normal en la interfaz, no solo una prueba manual del panel. En otro Ubuntu:
 
 ```bash
-cd ~/ads/ADS_ROS_Inicio
+cd ~/ads/DRYSTART
 source /opt/ros/humble/setup.bash
 source ros2_ws/install/setup.bash
 ros2 topic echo /ads/auth_decision
@@ -163,7 +163,7 @@ La evidencia nueva será `simulated: false`, el mismo `attempt_id` y la decisió
 Con el sistema en marcha puedes ejecutar en otra terminal:
 
 ```bash
-cd ~/ads/ADS_ROS_Inicio
+cd ~/ads/DRYSTART
 bash instalacion/04_grabar_evidencia.sh
 ```
 
